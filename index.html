@@ -61,7 +61,7 @@ function snap(){
 
 /* same WhatsApp links as Blink */
 $("wa").onclick=()=>{
-  const q=encodeURIComponent("Smile and it takes your photo 😁 "+location.origin+location.pathname),ua=navigator.userAgent;
+  const q=encodeURIComponent("Smile and it takes your photo 😁 https://easylandx.github.io/smile/"),ua=navigator.userAgent;
   if(/Android/i.test(ua))location.href="intent://send?text="+q+"#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url="+encodeURIComponent("https://wa.me/?text="+q)+";end";
   else if(/iPhone|iPad|iPod/i.test(ua)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)))location.href="whatsapp://send?text="+q;
   else window.open("https://web.whatsapp.com/send?text="+q,"_blank","noopener");
