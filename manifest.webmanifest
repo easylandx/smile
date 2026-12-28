@@ -2,7 +2,7 @@
  "id": "/smile/",
  "name": "Smile",
  "short_name": "Smile",
- "description": "Smile and the photo takes itself.",
+ "description": "Make a face and the photo takes itself.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
