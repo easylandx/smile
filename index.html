@@ -1,42 +1,96 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Smile to shoot</title>
+<title>Smile</title>
+<meta name="description" content="Smile and the photo takes itself.">
+<meta name="theme-color" content="#ffd23f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Smile">
+<meta property="og:title" content="Smile"><meta property="og:description" content="Smile and the photo takes itself.">
+<meta property="og:url" content="https://easylandx.github.io/smile/"><meta property="og:image" content="https://easylandx.github.io/smile/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://easylandx.github.io/smile/og.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C32H6BV2R3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-C32H6BV2R3");</script>
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:#ffd23f;color:#1e1e2b;font:700 1rem system-ui,sans-serif;text-align:center}
 main{max-width:480px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
-h1{margin:0 0 12px;font-size:2rem}
 .frame{aspect-ratio:3/4;border:6px solid #1e1e2b;border-radius:24px;overflow:hidden;background:#1e1e2b}
 video,img{width:100%;height:100%;object-fit:cover;display:block}video{transform:scaleX(-1)}
 meter{width:100%;height:18px;margin-top:12px}
 p{font-size:1.3rem;min-height:1.6em;margin:8px 0}
 button,a{display:block;width:100%;margin-top:8px;padding:14px;border:0;border-radius:30px;background:#1e1e2b;color:#fff;font:800 1.1rem system-ui;text-decoration:none;cursor:pointer}
 #wa{background:#25d366;color:#1e1e2b}
+header{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+h1{margin:0;font-size:1.8rem;flex:1;text-align:left}
+.tools{display:flex;gap:8px}
+.tools>button{width:40px;height:40px;margin:0;padding:0;flex:none;border-radius:50%;border:3px solid #1e1e2b;display:grid;place-items:center;overflow:hidden;line-height:0}
+#lang svg{width:100%;height:100%}#share{background:#25d366;color:#fff}#share svg{width:22px;height:22px;fill:currentColor}
+#info{background:#ffd23f;color:#1e1e2b;font:italic 800 1.25rem Georgia,serif}
+dialog{width:min(420px,calc(100% - 32px));padding:20px;border:3px solid #1e1e2b;border-radius:22px;background:#fff8d6;color:#1e1e2b}dialog::backdrop{background:rgba(12,9,36,.85)}
 </style></head><body><main>
-<h1>Smile to shoot 😁</h1>
+<header><svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#1e1e2b" stroke-width="7"/><circle cx="34" cy="38" r="6"/><circle cx="66" cy="38" r="6"/><path d="M25 57Q50 92 75 57Z" stroke="#1e1e2b" stroke-width="6" stroke-linejoin="round" fill="#ff5c7a"/></svg><h1>Smile</h1><div class="tools"><button type="button" id="lang"></button><button type="button" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button><button type="button" id="info">i</button></div></header>
 <div class="frame"><video id="v" playsinline muted></video><img id="shot" alt="Your smiling photo" hidden></div>
 <meter id="m" min="0" max="0.5" value="0"></meter>
-<p id="msg" aria-live="polite">No smile, no photo.</p>
+<p id="msg" aria-live="polite">Smile and the photo takes itself.</p>
 <button id="start">Turn on camera</button>
 <a id="save" download="smile.jpg" hidden>Save photo</a>
 <button id="again" hidden>Take another</button>
 <button id="wa">Share on WhatsApp</button>
 </main>
+<dialog id="help"><h2 id="htitle"></h2><div id="hbody"></div><button type="button" id="close">OK</button></dialog>
 <script type="module">
-const $=id=>document.getElementById(id),v=$("v"),say=s=>$("msg").textContent=s;
-let det,since=0,done=false,last=0;
-
+const $=id=>document.getElementById(id),v=$("v"),URL_="https://easylandx.github.io/smile/";
+const FLAG = {
+es:`<svg viewBox="0 0 750 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>`,
+en:`<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="3"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#c8102e" stroke-width="6"/></svg>`};
+const T={
+en:{ready:"Smile and the photo takes itself.",loading:"Loading…",allow:"Allow the camera and try again.",fail:"Couldn’t load. Reload the page.",smile:"Now smile!",face:"Show your face.",hold:"Hold it…",got:"Got it!",start:"Turn on camera",save:"Save photo",again:"Take another",wa:"Share on WhatsApp",invite:"Smile and it takes your photo 😁",mine:"My Smile photo 😁",attach:"Photo saved. Attach it in the WhatsApp chat.",htitle:"How it works",help:["Turn on the camera and smile. Hold it for a moment and the photo is taken.","Share on WhatsApp sends your photo. If your phone shows a share menu, pick WhatsApp.","The camera image is processed on your device."]},
+es:{ready:"Sonríe y la foto se hace sola.",loading:"Cargando…",allow:"Permite la cámara y vuelve a intentarlo.",fail:"No se ha podido cargar. Recarga la página.",smile:"¡Ahora sonríe!",face:"Enseña la cara.",hold:"Aguanta…",got:"¡La tienes!",start:"Encender cámara",save:"Guardar foto",again:"Hacer otra",wa:"Compartir por WhatsApp",invite:"Sonríe y te hace la foto 😁",mine:"Mi foto de Smile 😁",attach:"Foto guardada. Adjúntala en el chat de WhatsApp.",htitle:"Cómo funciona",help:["Enciende la cámara y sonríe. Aguanta un momento y se hace la foto.","«Compartir por WhatsApp» envía tu foto. Si el móvil muestra el menú de compartir, elige WhatsApp.","La imagen de la cámara se procesa en tu dispositivo."]}};
+let det,since=0,done=false,last=0,file=null,msg="ready",lang;
+try{lang=localStorage.getItem("smile-lang")}catch(e){}
+if(!T[lang])lang=(navigator.language||"").startsWith("es")?"es":"en";
+const say=k=>{msg=k;$("msg").textContent=T[lang][k]};
+function draw(){const L=T[lang];document.documentElement.lang=lang==="es"?"es-ES":"en";
+  $("lang").innerHTML=FLAG[lang==="en"?"es":"en"];$("lang").setAttribute("aria-label",lang==="en"?"Cambiar a español":"Switch to English");
+  $("share").setAttribute("aria-label",L.wa);$("info").setAttribute("aria-label",L.htitle);
+  for(const k of["start","save","again","wa"])$(k).textContent=L[k];
+  $("htitle").textContent=L.htitle;$("hbody").replaceChildren(...L.help.map(x=>Object.assign(document.createElement("p"),{textContent:x})));say(msg)}
+$("lang").onclick=()=>{lang=lang==="en"?"es":"en";try{localStorage.setItem("smile-lang",lang)}catch(e){}draw()};
+$("info").onclick=()=>$("help").showModal();$("close").onclick=()=>$("help").close();
+/* WhatsApp opener, same as Blink */
+const openLink = href => { const a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); };
+// opens WhatsApp straight away: app scheme on phones, WhatsApp Web on computers (no wa.me landing page)
+const openWhatsApp = text => {
+  const q = encodeURIComponent(text), ua = navigator.userAgent;
+  const android = /Android/i.test(ua);
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+  const web = "https://wa.me/?text=" + q;
+  if (android) location.href = "intent://send?text=" + q + "#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=" + encodeURIComponent(web) + ";end"; // straight into the app, wa.me only if it is not installed
+  else if (ios) location.href = "whatsapp://send?text=" + q; // app and Safari: straight to WhatsApp, no web page
+  else openLink("https://web.whatsapp.com/send?text=" + q);
+};
+const invite=()=>openWhatsApp(T[lang].invite+" "+URL_);
+$("share").onclick=invite;
+// A WhatsApp link can only carry text, so the photo goes through the phone's share menu
+$("wa").onclick=()=>{
+  if(!file)return invite();
+  const data={files:[file],text:T[lang].mine+" "+URL_};
+  if(navigator.canShare?.(data))return navigator.share(data).catch(()=>{});
+  $("save").click();say("attach");openWhatsApp(data.text);
+};
 $("start").onclick=async()=>{
-  $("start").disabled=true;say("Loading…");
+  $("start").disabled=true;say("loading");
   try{v.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});await v.play()}
-  catch(e){say("Allow the camera and try again.");$("start").disabled=false;return}
+  catch(e){say("allow");$("start").disabled=false;return}
   try{
     const M="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
     const lib=await import(M+"/vision_bundle.mjs"),files=await lib.FilesetResolver.forVisionTasks(M+"/wasm");
     det=await lib.FaceLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"},runningMode:"VIDEO",numFaces:1,outputFaceBlendshapes:true});
-  }catch(e){say("Couldn’t load. Reload the page.");return}
-  $("start").hidden=true;say("Now smile!");requestAnimationFrame(loop);
+  }catch(e){say("fail");return}
+  $("start").hidden=true;say("smile");requestAnimationFrame(loop);
 };
 
 function loop(now){
@@ -46,8 +100,8 @@ function loop(now){
   const get=n=>c?.find(x=>x.categoryName===n)?.score||0;
   const smile=(get("mouthSmileLeft")+get("mouthSmileRight"))/2;
   $("m").value=smile;
-  if(smile<.45){since=0;say(c?"Now smile!":"Show your face.");return}
-  since||=now;say("Hold it…");
+  if(smile<.45){since=0;say(c?"smile":"face");return}
+  since||=now;say("hold");
   if(now-since>400)snap();
 }
 
@@ -56,16 +110,12 @@ function snap(){
   const k=document.createElement("canvas");k.width=v.videoWidth;k.height=v.videoHeight;
   const g=k.getContext("2d");g.translate(k.width,0);g.scale(-1,1);g.drawImage(v,0,0);
   $("shot").src=$("save").href=k.toDataURL("image/jpeg",.92);
-  v.hidden=true;$("shot").hidden=$("save").hidden=$("again").hidden=false;say("Got it!");
+  k.toBlob(b=>{file=b&&new File([b],"smile.jpg",{type:"image/jpeg"})},"image/jpeg",.92);
+  gtag("event","smile_photo");
+  v.hidden=true;$("shot").hidden=$("save").hidden=$("again").hidden=false;say("got");
 }
 
-/* same WhatsApp links as Blink */
-$("wa").onclick=()=>{
-  const q=encodeURIComponent("Smile and it takes your photo 😁 https://easylandx.github.io/smile/"),ua=navigator.userAgent;
-  if(/Android/i.test(ua))location.href="intent://send?text="+q+"#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url="+encodeURIComponent("https://wa.me/?text="+q)+";end";
-  else if(/iPhone|iPad|iPod/i.test(ua)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)))location.href="whatsapp://send?text="+q;
-  else window.open("https://web.whatsapp.com/send?text="+q,"_blank","noopener");
-};
-
-$("again").onclick=()=>{done=false;since=0;v.hidden=false;$("shot").hidden=$("save").hidden=$("again").hidden=true;v.play();say("Now smile!")};
+$("again").onclick=()=>{done=false;since=0;file=null;v.hidden=false;$("shot").hidden=$("save").hidden=$("again").hidden=true;v.play();say("smile")};
+draw();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
